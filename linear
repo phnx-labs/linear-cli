@@ -1750,7 +1750,7 @@ def issue_sort_key(node: dict) -> tuple:
 
 
 def format_due(due: str | None) -> str:
-    """Compact due date display: '--' if missing, 'today' / 'tomorrow' / relative
+    """Compact due date display: '--' if missing, 'yesterday' / 'today' / 'tomorrow' / relative
     within a week, otherwise MM-DD."""
     if not due:
         return "    --    "
@@ -1761,6 +1761,8 @@ def format_due(due: str | None) -> str:
         delta = (d - today).days
         if delta < 0:
             return f"{-delta}d overdue".ljust(10)
+        if delta == -1:
+            return "yesterday "
         if delta == 0:
             return "today     "
         if delta == 1:
