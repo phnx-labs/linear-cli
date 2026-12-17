@@ -77,6 +77,12 @@ class GraphQLTimeoutTest(unittest.TestCase):
             self.assertFalse(peer.is_alive())
 
 
+class FormatDueTests(unittest.TestCase):
+    def test_yesterday(self):
+        due = (date.today() - timedelta(days=1)).isoformat()
+        self.assertEqual(linear_cli.format_due(due), "yesterday ")
+
+
 class CycleLabelTest(unittest.TestCase):
     def test_named_cycle_uses_name(self):
         self.assertEqual(

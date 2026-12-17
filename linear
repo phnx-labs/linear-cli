@@ -1759,10 +1759,10 @@ def format_due(due: str | None) -> str:
         today = date.today()
         d = datetime.fromisoformat(due.replace("Z", "+00:00")).date() if "T" in due else date.fromisoformat(due)
         delta = (d - today).days
-        if delta < 0:
-            return f"{-delta}d overdue".ljust(10)
         if delta == -1:
             return "yesterday "
+        if delta < 0:
+            return f"{-delta}d overdue".ljust(10)
         if delta == 0:
             return "today     "
         if delta == 1:
