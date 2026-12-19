@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-19
+
 ### Added
 
 - `linear tasks --json` gives each issue its creator (`creator { name avatarUrl }`)
