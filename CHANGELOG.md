@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `linear tasks --json` gives each issue its creator (`creator { name avatarUrl }`)
+  and the delegate's profile picture (`delegate.avatarUrl`); `linear tasks <ID> --json`
+  carries `creator` too, so a client can draw who filed an issue and the agent
+  working it without a `linear users` read.
+
 ## [0.34.0] - 2026-11-03
 
 ### Fixed

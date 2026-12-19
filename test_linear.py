@@ -179,6 +179,12 @@ class IssueFieldsTest(unittest.TestCase):
         fields = " ".join(linear_cli.ISSUE_FIELDS.split())
         self.assertIn("assignee { name avatarUrl }", fields)
 
+    def test_task_lists_carry_the_creators_and_delegates_profile_pictures(self):
+        # Daily draws the creator's photo and the agent's badge on each Linear row.
+        fields = " ".join(linear_cli.ISSUE_FIELDS.split())
+        self.assertIn("delegate { name avatarUrl }", fields)
+        self.assertIn("creator { name avatarUrl }", fields)
+
 
 class BulkUpdateTest(unittest.TestCase):
     def test_collect_update_identifiers_dedupes_positional_and_stdin_in_order(self):
