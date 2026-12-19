@@ -1727,7 +1727,8 @@ ISSUE_FIELDS = """
     identifier title description state { name type }
     priority labels { nodes { name } }
     assignee { name avatarUrl }
-    delegate { name }
+    delegate { name avatarUrl }
+    creator { name avatarUrl }
     project { name id }
     projectMilestone { name }
     cycle { number name }
@@ -3256,6 +3257,7 @@ def show_issue_detail(args, api_key, team_id):
                 labels {{ nodes {{ name }} }}
                 assignee {{ id name avatarUrl app }}
                 delegate {{ id name avatarUrl app }}
+                creator {{ id name avatarUrl app }}
                 project {{ name }}
                 projectMilestone {{ name }}
                 cycle {{ number name }}
